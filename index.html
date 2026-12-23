@@ -7,174 +7,210 @@
 <meta name="description" content="Write your own never-enter list and disclosure commitment. Then defend both to a peer, and record your stop conditions and who to tell.">
 <meta name="schema-code" content="AAI-E-MC3-S03-LAB02">
 <meta name="mapped-performance-criteria" content="PC 5.1 to 5.5">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Source+Code+Pro:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#080D24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="top"><span class="brand">SWIFT AI ACADEMY</span><span>Lab task</span></header>
+<body class="intro">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><path d="M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13l-2 8 5-3 5 3-2-8"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8zM12 8v5M12 16v.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 6l3 3"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c1-5 11-5 12 0M16 5a3 3 0 0 1 0 6M18 15c2 1 3 3 3 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 2h4s0-1 1-2a6 6 0 0 0-3-11z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 13l3 3 5-5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></symbol>
+</svg>
+
+<header class="top">
+  <span class="brand"><img src="data:image/png;base64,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" alt="" width="30"><span><b>Swift AI</b><small>Academy</small></span></span>
+  <span class="htitle">Lab task</span>
+  <ol class="track" id="track" aria-label="Your four seals">
+    <li><svg class="ic"><use href="#i-lock"/></svg><span>List</span></li>
+    <li><svg class="ic"><use href="#i-pen"/></svg><span>Promise</span></li>
+    <li><svg class="ic"><use href="#i-hand"/></svg><span>Stop</span></li>
+    <li><svg class="ic"><use href="#i-people"/></svg><span>Defend</span></li>
+  </ol>
+  <button type="button" class="iconbtn" id="bookBtn" aria-label="Open my rulebook"><svg class="ic"><use href="#i-book"/></svg></button>
+  <button type="button" class="iconbtn" id="soundBtn" aria-pressed="true" aria-label="Sound effects on. Tap to mute"><svg class="ic"><use href="#i-sound"/></svg></button>
+</header>
 <div class="bar" aria-hidden="true"><i id="fill"></i></div>
 <main id="deck">
 
-<section class="slide" id="s1">
+<section class="slide cover" id="s1">
+  <div class="logo"><img src="data:image/png;base64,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" alt="" width="46"><span>SWIFT AI ACADEMY</span></div>
+  <svg class="hero" viewBox="0 0 460 236" role="img" aria-labelledby="ht hd">
+    <title id="ht">Four steps of the lab</title>
+    <desc id="hd">A rule card with four lines: never enter, declare, stop and tell, defend. Each line gets ticked.</desc>
+    <rect x="1" y="1" width="458" height="234" rx="20" fill="#111B52" stroke="#33408C"/>
+    <text x="28" y="36" fill="#FFC168" font-size="13" font-weight="700" letter-spacing="2">MY RULE CARD</text>
+    <g fill="#1B2766" stroke="#33408C">
+      <rect x="22" y="52" width="330" height="34" rx="10"/><rect x="22" y="94" width="330" height="34" rx="10"/><rect x="22" y="136" width="330" height="34" rx="10"/><rect x="22" y="178" width="330" height="34" rx="10"/>
+    </g>
+    <g font-size="14" fill="#F6F4EF" font-weight="600">
+      <text x="62" y="74">1. Never enter</text><text x="62" y="116">2. Declare</text><text x="62" y="158">3. Stop and tell</text><text x="62" y="200">4. Defend to a peer</text>
+    </g>
+    <g fill="none" stroke="#4FE0A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path class="tick t1" d="M34 69l6 6 11-12"/><path class="tick t2" d="M34 111l6 6 11-12"/><path class="tick t3" d="M34 153l6 6 11-12"/><path class="tick t4" d="M34 195l6 6 11-12"/>
+    </g>
+    <g class="seal">
+      <circle cx="404" cy="132" r="38" fill="#2A2547" stroke="#F3AB31" stroke-width="3"/>
+      <circle cx="404" cy="132" r="29" fill="none" stroke="#F3AB31" stroke-dasharray="3 4"/>
+      <text x="404" y="129" text-anchor="middle" fill="#FFC168" font-size="12" font-weight="700">BY</text>
+      <text x="404" y="145" text-anchor="middle" fill="#FFC168" font-size="12" font-weight="700">YOU</text>
+    </g>
+  </svg>
   <p class="kicker">Practical Lab Task · 0.75 hrs · Practical</p>
   <h1>Your Own Rules, Written Down</h1>
   <p class="sub">Write your own list of what you will never type into an AI tool. Write your promise about when you will declare AI use. Then defend both to a peer.</p>
+  <button type="button" class="btn primary big" id="startBtn">Start &rarr;</button>
+  <p class="draftline">Draft for review. English only so far; the brief asks for English and Gujarati. The rule card is made up. You write kinds of data, never real data. This lab is part of the unit gate.</p>
   <p class="meta">AAI-E-MC3-S03-LAB02 · PC 5.1 to 5.5</p>
-  <div class="draft"><p><strong>Draft for review.</strong> This page is in English only. The brief asks for English and Gujarati. The rule card is made up. You write kinds of data, never real data. This lab is part of the unit gate.</p></div>
-  <svg class="hero" viewBox="0 0 720 220" role="img" aria-labelledby="ht hd">
-    <title id="ht">Four steps of the lab</title>
-    <desc id="hd">Write your never-enter list, write your disclosure commitment, set stop conditions and contacts, then defend all of it to a peer.</desc>
-    <rect x="0.5" y="0.5" width="719" height="219" rx="16" fill="#FFFFFF" stroke="#E2E6F2"/>
-    <g font-family="Rubik, Arial, sans-serif" font-size="13" fill="#0E1B5C">
-      <rect x="20" y="40" width="160" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="100" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">1. Never enter</text><text x="100" y="96" text-anchor="middle">My own list,</text><text x="100" y="114" text-anchor="middle">with reasons</text>
-      <rect x="196" y="40" width="160" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="276" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">2. Declare</text><text x="276" y="96" text-anchor="middle">My promise for</text><text x="276" y="114" text-anchor="middle">three settings</text>
-      <rect x="372" y="40" width="160" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="452" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">3. Stop and tell</text><text x="452" y="96" text-anchor="middle">When to stop,</text><text x="452" y="114" text-anchor="middle">who to ask</text>
-      <rect x="548" y="40" width="152" height="90" rx="12" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="624" y="70" text-anchor="middle" font-weight="700" fill="#3D5AFE">4. Defend</text><text x="624" y="96" text-anchor="middle">A peer asks,</text><text x="624" y="114" text-anchor="middle">you answer</text>
-      <rect x="20" y="158" width="680" height="38" rx="19" fill="#FFFFFF" stroke="#FBB034" stroke-width="2"/>
-      <text x="360" y="182" text-anchor="middle" font-weight="700">Your peer sees your rules only. Never show a real record.</text>
-    </g>
-  </svg>
 </section>
 
 <section class="slide" id="s2">
-  <h2>What you will do</h2>
-  <p class="sub">Rules that you wrote yourself, and can explain, are rules that you keep. You will write them from the host rule card, then test them with a peer.</p>
-  <ol class="steps4">
-    <li><b>List</b><span>For each of five kinds of protected data, write an example from your setting and what could go wrong.</span></li>
-    <li><b>Promise</b><span>Say how you will declare AI use in school or college work, at work, and in public.</span></li>
-    <li><b>Stop</b><span>Choose the moments when you stop and ask. Write who you will tell.</span></li>
-    <li><b>Defend</b><span>Read your rules to a peer. Answer their questions. Change what is weak.</span></li>
-  </ol>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-flag"/></svg></span><h2>What you will do</h2></div>
+  <p class="sub">Rules you wrote and can explain are rules you keep.</p>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> flip all four cards. You are given the step names.</p></div>
+  <div class="flips">
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-lock"/></svg><b>1. List</b><small>Tap to flip</small></span><span class="face backf">Five kinds of data: an example and what could go wrong.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-pen"/></svg><b>2. Promise</b><small>Tap to flip</small></span><span class="face backf">How you declare AI use: study, work, public.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-hand"/></svg><b>3. Stop</b><small>Tap to flip</small></span><span class="face backf">When you stop and ask. Who you tell.</span></button>
+    <button type="button" class="flip" aria-pressed="false"><span class="face front"><svg class="ic"><use href="#i-people"/></svg><b>4. Defend</b><small>Tap to flip</small></span><span class="face backf">A peer asks. You answer. Fix what is weak.</span></button>
+  </div>
+  <p class="gatemsg" id="lk-s2" role="status"></p>
   <h3>What you hand in</h3>
-  <div class="card"><dl class="rows">
-    <dt>Never-enter list</dt><dd>Complete when all five kinds have an example, a consequence and a rule source.</dd>
-    <dt>Disclosure commitment</dt><dd>Complete when it covers academic, workplace and public use and follows the host rule.</dd>
-    <dt>Stop conditions and contacts</dt><dd>Complete when you have at least four stop conditions and two people to tell.</dd>
-    <dt>Peer challenge log</dt><dd>Complete when it shows at least two challenges and your answers, including one about an unclear kind and one about a missing consequence.</dd>
-  </dl></div>
-  <p class="muted">Your assessor can read this evidence later. Your facilitator will not write your rules for you.</p>
+  <dl class="hand">
+    <div><dt>Never-enter list</dt><dd>Five kinds: example, consequence, rule source.</dd></div>
+    <div><dt>Disclosure commitment</dt><dd>Academic, workplace and public use.</dd></div>
+    <div><dt>Stop and tell</dt><dd>Four stop conditions, two people.</dd></div>
+    <div><dt>Peer challenge log</dt><dd>Two challenges: an unclear kind and a missing consequence.</dd></div>
+  </dl>
+  <div class="callout tip"><svg class="ic"><use href="#i-bulb"/></svg><p>Your assessor can read this later. Your facilitator will not write your rules for you.</p></div>
 </section>
 
 <section class="slide" id="s3">
-  <h2>Your 45 minutes</h2>
-  <p class="sub">The lab has five parts. The timers in this page are optional.</p>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-clock"/></svg></span><h2>Your 45 minutes</h2></div>
+  <p class="sub">Five parts. The timers are optional.</p>
   <div class="bar5" aria-hidden="true"><span class="b1" style="flex:5">5</span><span class="b2" style="flex:18">18</span><span class="b3" style="flex:10">10</span><span class="b4" style="flex:7">7</span><span class="b5" style="flex:5">5</span></div>
-  <div class="parts">
-    <div class="card"><span class="label">Set up · 5 minutes · pages 2 to 6</span><p style="margin:0">Read the rules. Choose your lane. Read the host rule card. Find your peer.</p></div>
-    <div class="card"><span class="label">Individual attempt · 18 minutes · pages 7 to 9</span><p style="margin:0">Write your list, your promise and your stop conditions. Work alone.</p></div>
-    <div class="card"><span class="label">Checking · 10 minutes · page 10</span><p style="margin:0">Defend your rules to your peer. Swap roles. Change what is weak.</p></div>
-    <div class="card"><span class="label">Evidence capture · 7 minutes · pages 11 and 12</span><p style="margin:0">Compare with a model. Print or copy your evidence.</p></div>
-    <div class="card"><span class="label">Reflection · 5 minutes · page 14</span><p style="margin:0">Answer three short questions.</p></div>
-    <p class="sumline">Total: 45 minutes (0.75 hours). The bar above shows the minutes for each part, in the same order.</p>
-  </div>
+  <ul class="parts">
+    <li class="p1"><b>Set up · 5 min</b><span>Pages 2 to 6. Rules, lane, rule card, peer.</span></li>
+    <li class="p2"><b>Individual attempt · 18 min</b><span>Pages 7 to 9. List, promise, stops. Alone.</span></li>
+    <li class="p3"><b>Checking · 10 min</b><span>Page 10. Defend, swap, fix.</span></li>
+    <li class="p4"><b>Evidence capture · 7 min</b><span>Pages 11 and 12. Compare, print or copy.</span></li>
+    <li class="p5"><b>Reflection · 5 min</b><span>Page 14. Three short questions.</span></li>
+  </ul>
 </section>
 
 <section class="slide" id="s4">
-  <h2>Rules for help</h2>
-  <p class="sub">Know what help is allowed before you start.</p>
+  <div class="h"><span class="badge red"><svg class="ic"><use href="#i-rules"/></svg></span><h2>Rules for help</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> open all three tabs before you start.</p></div>
   <div class="tabs" role="tablist" aria-label="Rules for help" data-tabs="rules">
-    <button class="tab" role="tab" aria-selected="true">You may</button>
-    <button class="tab" role="tab" aria-selected="false">You may not</button>
-    <button class="tab" role="tab" aria-selected="false">Do it alone</button>
+    <button type="button" class="tab t-green" role="tab" aria-selected="true">You may</button>
+    <button type="button" class="tab t-red" role="tab" aria-selected="false">You may not</button>
+    <button type="button" class="tab t-blue" role="tab" aria-selected="false">Do it alone</button>
   </div>
-  <div class="card panel on" data-group="rules"><h3>You may</h3><ul>
-    <li>Read the host rule card and ask your facilitator what a word means.</li>
-    <li>Ask your approved AI tool to explain a word, such as "metadata". Do not give it any personal or real detail.</li>
-    <li>Ask your peer questions about their rules, and answer theirs.</li>
+  <div class="panel on" data-group="rules"><ul class="rows yes">
+    <li>Read the rule card. Ask what a word means.</li>
+    <li>Ask your approved tool to explain a word. No real details.</li>
+    <li>Ask your peer about their rules, and answer theirs.</li>
     <li>Ask your facilitator how this page works.</li></ul></div>
-  <div class="card panel" data-group="rules"><h3>You may not</h3><ul>
-    <li>Ask an AI tool to write your list or your promise for you.</li>
-    <li>Type any real name, number, record or document into this page or into an AI tool.</li>
-    <li>Show your peer a real file, an ID, a marks card or a phone screen with private content.</li>
+  <div class="panel" data-group="rules"><ul class="rows no">
+    <li>Ask AI to write your list or promise.</li>
+    <li>Type a real name, number, record or document anywhere.</li>
+    <li>Show your peer a real file, ID or private screen.</li>
     <li>Copy a classmate's list. Ask them questions instead.</li></ul></div>
-  <div class="card panel" data-group="rules"><h3>Do it alone</h3><ul>
-    <li>Writing your examples and consequences.</li>
-    <li>Writing your promise and your stop conditions.</li>
-    <li>Choosing who you will tell.</li>
-    <li>Answering your peer's questions in your own words.</li></ul></div>
-  <div class="warn"><p><strong>Write the kind of data, never the data itself.</strong> Write "customer phone numbers", not a phone number. For serious matters about law, money, health or safety, ask a qualified or authorised person. This lab does not give that advice.</p></div>
+  <div class="panel" data-group="rules"><ul class="rows own">
+    <li>Write your examples and consequences.</li>
+    <li>Write your promise and stop conditions.</li>
+    <li>Choose who you will tell.</li>
+    <li>Answer your peer in your own words.</li></ul></div>
+  <p class="gatemsg" id="lk-s4" role="status"></p>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Write the kind of data, never the data itself.</strong> For law, money, health or safety, ask a qualified or authorised person.</p></div>
 </section>
 
 <section class="slide" id="s5">
-  <h2>How you will be assessed</h2>
-  <p class="sub">Your assessor reads your evidence. Clear evidence earns marks. Neat design does not.</p>
-  <div class="band"><h3>Four must-do items</h3><ul>
-    <li>Your list covers all five kinds, each with an example from your setting, a consequence and a rule source. It holds kinds of data, not real values.</li>
-    <li>Your disclosure commitment covers academic, workplace and public use. It follows the host rule and says that masking does not authorise a banned use and disclosure does not cure one.</li>
-    <li>You have at least four stop conditions and two people to tell.</li>
-    <li>Your peer challenge log has at least two challenges with your answers, including one about an unclear kind and one about a missing consequence.</li></ul>
-    <p>Each one must be met. A strong promise cannot make up for a missing item in the list.</p></div>
-  <p class="sub" style="margin-top:1.25rem">Then your assessor looks at three things. There are four levels for each.</p>
-  <div class="card"><h3>1. Never-enter list</h3><dl class="rows lvl">
-    <dt>Not demonstrated</dt><dd>Fewer than three kinds are covered.</dd>
-    <dt>Emerging</dt><dd>All five kinds are covered, but examples are general, such as "private things", or some consequences are missing.</dd>
-    <dt>Meets standard</dt><dd>Five kinds, each with an example from your setting, a consequence and a rule source.</dd>
-    <dt>Secure transfer</dt><dd>Meets standard, and you add one unclear case of your own, such as a screenshot, with a decision.</dd></dl></div>
-  <div class="card"><h3>2. Disclosure commitment</h3><dl class="rows lvl">
-    <dt>Not demonstrated</dt><dd>No commitment is written.</dd>
-    <dt>Emerging</dt><dd>One or two settings are covered, or the host rule is not mentioned.</dd>
-    <dt>Meets standard</dt><dd>All three settings follow the host rule, each with a way to disclose. Both limits are stated.</dd>
-    <dt>Secure transfer</dt><dd>Meets standard, and you change one entry after the challenge and say why.</dd></dl></div>
-  <div class="card"><h3>3. Defence to a peer</h3><dl class="rows lvl">
-    <dt>Not demonstrated</dt><dd>No challenge is recorded.</dd>
-    <dt>Emerging</dt><dd>A challenge is recorded with no answer.</dd>
-    <dt>Meets standard</dt><dd>At least two challenges, covering an unclear kind and a missing consequence, each with an answer.</dd>
-    <dt>Secure transfer</dt><dd>Meets standard, and you change your list because of a challenge and record the change.</dd></dl></div>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-medal"/></svg></span><h2>How you will be assessed</h2></div>
+  <p class="sub">Clear evidence earns marks. Neat design does not.</p>
+  <h3>Four must-do items</h3>
+  <div class="must">
+    <div><svg class="ic"><use href="#i-lock"/></svg><b>Full list</b><span>Five kinds, no real values.</span></div>
+    <div><svg class="ic"><use href="#i-pen"/></svg><b>Promise</b><span>Three settings, both limits.</span></div>
+    <div><svg class="ic"><use href="#i-hand"/></svg><b>Stop and tell</b><span>Four stops, two people.</span></div>
+    <div><svg class="ic"><use href="#i-people"/></svg><b>Defence</b><span>Two challenges, both answered.</span></div>
+  </div>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Each one must be met.</strong> A strong promise cannot make up for a missing item.</p></div>
+  <h3>Then three criteria</h3>
+  <div class="crit">
+    <div><h4>1. Never-enter list</h4><p><span class="pill meets">Meets</span>Five kinds, each with your example, a consequence and a rule source.</p><p><span class="pill secure">Secure</span>Meets, plus one unclear case of your own, decided.</p></div>
+    <div><h4>2. Commitment</h4><p><span class="pill meets">Meets</span>Three settings follow the rule and say how. Both limits stated.</p><p><span class="pill secure">Secure</span>Meets, plus one entry changed after challenge, with why.</p></div>
+    <div><h4>3. Defence</h4><p><span class="pill meets">Meets</span>Two answers: an unclear kind and a missing consequence.</p><p><span class="pill secure">Secure</span>Meets, plus a list change recorded.</p></div>
+  </div>
 </section>
 
 <section class="slide" id="s6">
-  <h2>Set up</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-desk"/></svg></span><h2>Set up</h2></div>
   <div class="timer" data-min="5" data-name="Set up: 5 minutes"></div>
-  <p class="sub">Choose your lane. Only the setting changes. The skill you show is the same.</p>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> pick a lane, tick all four checks and open the three recovery tabs.</p></div>
   <div class="lane" id="laneBox" role="group" aria-label="Choose your lane">
-    <button type="button" data-lane="iti" aria-pressed="true"><b>ITI trade</b><span>A workshop and an employer rule.</span></button>
+    <button type="button" data-lane="iti" aria-pressed="true"><b>ITI trade</b><span>A workshop and employer rule.</span></button>
     <button type="button" data-lane="he" aria-pressed="false"><b>First-year higher education</b><span>A college project rule.</span></button>
   </div>
-  <p class="muted" id="laneNote"></p>
+  <p class="muted small" id="laneNote"></p>
   <h3>Host rule card (made up)</h3>
-  <div class="card" id="ruleCard"></div>
-  <h3>Find your peer</h3>
-  <p>Sit with one classmate. Each of you has your own device or paper. In step 4 you read your rules aloud. You see only each other's rules, never a record or a file.</p>
+  <div class="card rule" id="ruleCard"></div>
+  <div class="callout tip"><svg class="ic"><use href="#i-people"/></svg><p><strong>Find your peer.</strong> Sit with one classmate. In step 4 you read your rules aloud. Rules only, never a record or file.</p></div>
   <h3>Before you start</h3>
   <label class="cb static"><input type="checkbox"><span>I have read the host rule card above.</span></label>
   <label class="cb static"><input type="checkbox"><span>I will write kinds of data, never real data.</span></label>
   <label class="cb static"><input type="checkbox"><span>I have paper and a pen in case my device stops working.</span></label>
   <label class="cb static"><input type="checkbox"><span>I know who my peer is and when it is my turn on the device.</span></label>
-  <h3 style="margin-top:1.25rem">If something goes wrong</h3>
+  <h3>If something goes wrong</h3>
   <div class="tabs" role="tablist" aria-label="Recovery paths" data-tabs="rec">
-    <button class="tab" role="tab" aria-selected="true">Shared device</button>
-    <button class="tab" role="tab" aria-selected="false">Low bandwidth</button>
-    <button class="tab" role="tab" aria-selected="false">No connection</button>
+    <button type="button" class="tab" role="tab" aria-selected="true">Shared device</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Low bandwidth</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">No connection</button>
   </div>
-  <div class="card panel on" data-group="rec"><p>Take turns. Use the device for 10 minutes. Then pass it on.</p><p style="margin:0">While you wait, draft your list on paper. Type it in when it is your turn.</p></div>
-  <div class="card panel" data-group="rec"><p>This lab needs no AI tool and almost no data. Everything in this page works on a slow connection.</p><p style="margin:0">If the page is slow, write on paper and type in the final version later.</p></div>
-  <div class="card panel" data-group="rec"><p>Use the printed rule card and the printed evidence sheet from your facilitator. If your facilitator saved this page on your device, it also works without internet.</p><p style="margin:0">Write by hand. Your peer reads your paper. Tell your facilitator that you worked offline.</p></div>
+  <div class="card panel on" data-group="rec"><p>Take turns, 10 minutes each. While you wait, draft your list on paper.</p></div>
+  <div class="card panel" data-group="rec"><p>No AI tool needed and almost no data. If the page is slow, write on paper and type it later.</p></div>
+  <div class="card panel" data-group="rec"><p>Use the printed rule card and evidence sheet. A saved copy of this page also works offline. Write by hand, and tell your facilitator you worked offline.</p></div>
+  <p class="gatemsg" id="lk-s6" role="status"></p>
 </section>
 
 <section class="slide" id="s7" data-gate="list">
-  <h2>Step 1: Your never-enter list</h2>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-lock"/></svg></span><h2>Step 1: Your never-enter list</h2></div>
   <div class="timer" data-min="18" data-name="Individual attempt: 18 minutes (pages 7 to 9)"></div>
-  <p class="sub">Work alone. For each of the five kinds, write one example from your own setting. Write what could go wrong. Choose the rule line it comes from.</p>
-  <div class="card" id="ruleMini"></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> alone, fill all five lockers: example, consequence, rule line. You are given the rule card.</p></div>
+  <div class="card rule" id="ruleMini"></div>
   <p class="counter" id="listCount" role="status" aria-live="polite"></p>
   <div id="listBox"></div>
-  <h3>One unclear case of your own (optional)</h3>
-  <p class="muted">Some things are not clear. For example: a screenshot, a voice note, a photo of a whiteboard. Write one, and decide.</p>
-  <label class="fl" for="xn">The unclear case</label><input type="text" id="xn" placeholder="For example: a screenshot of a chat">
-  <label class="fl" for="xd">My decision and why</label><input type="text" id="xd" placeholder="For example: never enter it, because it can show names">
+  <details class="card"><summary>Add one unclear case of your own (optional, needed for Secure)</summary>
+    <p class="muted">A screenshot, a voice note, a photo of a whiteboard. Name it and decide.</p>
+    <label class="fl" for="xn">The unclear case</label><input type="text" id="xn" placeholder="For example: a screenshot of a chat">
+    <label class="fl" for="xd">My decision and why</label><input type="text" id="xd" placeholder="For example: never enter it, because it can show names">
+  </details>
   <p class="gatemsg" id="gate7" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s8" data-gate="commit">
-  <h2>Step 2: Your disclosure commitment</h2>
-  <p class="sub">The host rule decides if AI is allowed and how to declare it. Write what you will do in each setting. Use your own words.</p>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-pen"/></svg></span><h2>Step 2: Your disclosure commitment</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> answer for all three settings, build your promise, tick both limits. The host rule decides.</p></div>
   <div id="comBox"></div>
   <h3>My promise in three lines</h3>
+  <p class="np say" id="promise" aria-live="polite"></p>
   <label class="fl" for="c1">Before I use AI, I will</label><input type="text" id="c1" placeholder="For example: read the rule for this task">
   <label class="fl" for="c2">I will always declare</label><input type="text" id="c2" placeholder="Say what you will declare">
   <label class="fl" for="c3">If I am not sure, I will</label><input type="text" id="c3" placeholder="Say what you will do">
@@ -185,61 +221,68 @@
 </section>
 
 <section class="slide" id="s9" data-gate="stop">
-  <h2>Step 3: Stop conditions and who to tell</h2>
-  <p class="sub">Tick the moments when you will stop and ask. Choose at least four. Then write two people you will tell.</p>
-  <div id="stopBox"></div>
+  <div class="h"><span class="badge red"><svg class="ic"><use href="#i-hand"/></svg></span><h2>Step 3: Stop conditions and who to tell</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> tap at least four moments when you stop. Then name two people.</p></div>
+  <p class="counter" id="stopCounter" role="status"></p>
+  <div id="stopBox" class="stops"></div>
   <h3>Who I will tell</h3>
-  <p class="muted">Write the role and where to find their contact, such as "notice board". You do not need to type a phone number.</p>
+  <p class="muted">A role and where to find them. No phone number.</p>
   <div id="conBox"></div>
   <p class="gatemsg" id="gate9" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s10" data-gate="defend">
-  <h2>Step 4: Defend your rules</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-people"/></svg></span><h2>Step 4: Defend your rules</h2></div>
   <div class="timer" data-min="10" data-name="Checking: 10 minutes"></div>
-  <p class="sub">Read your rules aloud to your peer. Your peer asks questions. Then swap. Each person gets about 5 minutes.</p>
-  <div class="warn"><p><strong>Your peer sees only your rules.</strong> Do not show a real record, a file, an ID or a private screen.</p></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> read your rules to your peer, then log two challenges. About 5 minutes each, then swap.</p></div>
+  <button type="button" class="btn light" id="peerView"><svg class="ic"><use href="#i-book"/></svg>Show my rules to my peer</button>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Your peer sees only your rules.</strong> No real record, file, ID or private screen.</p></div>
   <h3>Questions your peer can ask</h3>
+  <p class="muted small">Tap a card for the follow-up.</p>
   <div class="tr" id="askBox"></div>
   <h3>Your challenge log</h3>
-  <p class="muted">Record at least two challenges. One must be about an unclear kind. One must be about a missing consequence. Write your answer to each.</p>
+  <p class="muted">One must be about an unclear kind, one about a missing consequence.</p>
   <label class="fl" for="peer">Peer name or code (optional)</label><input type="text" id="peer" placeholder="A first name or a code is enough">
   <div id="chBox"></div>
+  <button type="button" class="btn light sm" id="moreCh">Add a third challenge</button>
   <p class="gatemsg" id="gate10" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s11">
-  <h2>Check your work</h2>
-  <p class="sub">This page is practice, so you can see a model. In the real lab your assessor reads your evidence and no answers are shown.</p>
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-check"/></svg></span><h2>Check your work</h2></div>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Practice only.</strong> In the real lab your assessor reads your evidence and no answers are shown.</p></div>
   <div class="timer" data-min="7" data-name="Evidence capture: 7 minutes (pages 11 and 12)"></div>
-  <button type="button" class="btn primary" id="keyBtn">Show me a model list</button>
-  <div id="keyBox" style="margin-top:1rem"></div>
+  <div><button type="button" class="btn light" id="keyBtn">Show me a model list</button></div>
+  <div id="keyBox"></div>
 </section>
 
 <section class="slide ev" id="sEvidence">
   <p class="printhead">Swift AI Academy · AAI-E-MC3-S03-LAB02 · Your Own Rules, Written Down · PC 5.1 to 5.5</p>
-  <h2>Your evidence</h2>
-  <p class="sub noprint">Print this page or copy it. Hand it to your assessor. Your work is not saved. If you close the page, it is lost.</p>
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-file"/></svg></span><h2>Your evidence</h2></div>
+  <div class="callout warn noprint"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Your work is not saved.</strong> Print or copy this page and hand it to your assessor.</p></div>
   <div class="status noprint" id="evStatus"></div>
   <div id="evBox"></div>
-  <div class="noprint" style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="btn primary" id="printBtn">Print the evidence</button><button type="button" class="btn light" id="copyBtn">Copy as text</button></div>
+  <div class="actions noprint">
+    <button type="button" class="btn light" id="printBtn">Print the evidence</button>
+    <button type="button" class="btn light" id="copyBtn">Copy as text</button>
+  </div>
   <p class="muted noprint" id="copyMsg" role="status" aria-live="polite"></p>
 </section>
 
 <section class="slide" id="s13">
-  <h2>For assessors</h2>
-  <p class="sub">Learners can skip this page. It shows how levels are decided. The final decision is the assessor's.</p>
+  <div class="h"><span class="badge red"><svg class="ic"><use href="#i-rules"/></svg></span><h2>For assessors</h2></div>
+  <p class="sub">Learners can skip this page. The final decision is the assessor's.</p>
   <div class="tabs" role="tablist" aria-label="Assessor notes" data-tabs="asr">
-    <button class="tab" role="tab" aria-selected="true">Gates</button>
-    <button class="tab" role="tab" aria-selected="false">Deciding</button>
-    <button class="tab" role="tab" aria-selected="false">Examples</button>
+    <button type="button" class="tab" role="tab" aria-selected="true">Gates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Deciding</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Examples</button>
   </div>
   <div class="card panel on" data-group="asr"><h3>Mandatory gates</h3><ul>
     <li><b>List:</b> five kinds, each with a setting-specific example, a consequence and a rule source. Kinds of data only, no real values.</li>
     <li><b>Commitment:</b> academic, workplace and public settings, each following the host rule. Both limits stated.</li>
     <li><b>Stop and tell:</b> at least four stop conditions, including "I already entered something real", and two people to tell.</li>
     <li><b>Defence:</b> at least two challenges with answers, one about an unclear kind and one about a missing consequence.</li></ul>
-    <p style="margin:0">Presentation is not marked. Prompts to use: "Why is this on your list?" "What happens if someone types it?" "Which line of the rule says that?" "When would you stop?"</p></div>
+    <p>Presentation is not marked. Prompts to use: "Why is this on your list?" "What happens if someone types it?" "Which line of the rule says that?" "When would you stop?"</p></div>
   <div class="card panel" data-group="asr"><h3>Deciding the level</h3><ul>
     <li>Every gate must be met. A strong criterion cannot make up for a gate that is not met. Element 5 is non-compensatory.</li>
     <li>Then the learner needs Meets standard on all three criteria.</li>
@@ -247,37 +290,62 @@
     <li>A not-yet result is a chance to rewrite with the rule card, then defend again to a different peer.</li></ul></div>
   <div class="card panel" data-group="asr"><h3>Moderation examples (made up)</h3>
     <p><b>Borderline pass.</b> The learner covered all five kinds with examples from the workshop. The consequences are short but specific, such as "a customer could get calls from strangers". The commitment covers three settings. The peer raised an unclear case (a screenshot) and a missing consequence (health). The learner answered both aloud but changed only one line in writing. Gates are met and every criterion is at Meets standard, at the lower edge. Result: pass. Give feedback on recording changes.</p>
-    <p style="margin:0"><b>Clear non-pass.</b> The learner wrote "private things" for three kinds, gave no consequence for health or money, and wrote "I will use AI whenever it helps" with no mention of the host rule. No challenge is recorded. Three gates are not met. Result: not yet. Rewrite with the rule card, then defend to a different peer.</p></div>
+    <p><b>Clear non-pass.</b> The learner wrote "private things" for three kinds, gave no consequence for health or money, and wrote "I will use AI whenever it helps" with no mention of the host rule. No challenge is recorded. Three gates are not met. Result: not yet. Rewrite with the rule card, then defend to a different peer.</p></div>
+  <details class="card"><summary>All four levels, for each criterion</summary>
+    <h3>1. Never-enter list</h3><ul>
+    <li><b>Not demonstrated:</b> fewer than three kinds are covered.</li>
+    <li><b>Emerging:</b> all five kinds are covered, but examples are general, such as "private things", or some consequences are missing.</li>
+    <li><b>Meets standard:</b> five kinds, each with an example from your setting, a consequence and a rule source.</li>
+    <li><b>Secure transfer:</b> meets standard, and you add one unclear case of your own, such as a screenshot, with a decision.</li></ul>
+    <h3>2. Disclosure commitment</h3><ul>
+    <li><b>Not demonstrated:</b> no commitment is written.</li>
+    <li><b>Emerging:</b> one or two settings are covered, or the host rule is not mentioned.</li>
+    <li><b>Meets standard:</b> all three settings follow the host rule, each with a way to disclose. Both limits are stated.</li>
+    <li><b>Secure transfer:</b> meets standard, and you change one entry after the challenge and say why.</li></ul>
+    <h3>3. Defence to a peer</h3><ul>
+    <li><b>Not demonstrated:</b> no challenge is recorded.</li>
+    <li><b>Emerging:</b> a challenge is recorded with no answer.</li>
+    <li><b>Meets standard:</b> at least two challenges, covering an unclear kind and a missing consequence, each with an answer.</li>
+    <li><b>Secure transfer:</b> meets standard, and you change your list because of a challenge and record the change.</li></ul>
+  </details>
 </section>
 
 <section class="slide" id="s14" data-last="1">
-  <h2>Reflect</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-bulb"/></svg></span><h2>Reflect</h2></div>
   <div class="timer" data-min="5" data-name="Reflection: 5 minutes"></div>
-  <p class="sub">Answer in one or two lines. Your answers stay on this page.</p>
+  <p class="sub">Tap an answer, or type your own. It stays on this page.</p>
   <div class="fgrid">
     <div><label class="fl" for="rf1">1. Which kind of data was hardest to write an example for? Why?</label><textarea id="rf1"></textarea></div>
     <div><label class="fl" for="rf2">2. What did your peer ask that you had not thought of?</label><textarea id="rf2"></textarea></div>
     <div><label class="fl" for="rf3">3. When will you next use your rules? Name one task.</label><textarea id="rf3"></textarea></div>
   </div>
-  <div class="card" style="background:var(--tint);border-color:#C9D2FF"><span class="label">Try this today</span><p style="margin:0">Copy your three-line promise onto paper. Pin it where you study or work. Next time you want to use an AI tool, read it first.</p></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Try this today:</strong> copy your promise onto paper and pin it where you study or work. Read it before you next use AI.</p></div>
   <h3>Five things to remember</h3>
   <ol class="recap">
-    <li>Your rules sit under the host rule. The host rule always comes first.</li>
-    <li>Write the kind of data and what could go wrong. Never write the data.</li>
-    <li>Declare in the form the rule asks, in school or college, at work and in public.</li>
-    <li>Masking does not authorise a banned use. Disclosure does not cure one.</li>
-    <li>When you are not sure, stop and ask a named person before you paste.</li>
+    <li>The host rule always comes first.</li>
+    <li>Write the kind of data and the harm. Never the data.</li>
+    <li>Declare as the rule asks: study, work and public.</li>
+    <li>Masking and disclosure do not excuse a banned use.</li>
+    <li>Not sure? Ask a named person before you paste.</li>
   </ol>
-  <p class="srcnote">The host rule card is made up. No real learner, customer, employer or institution is described. The performance levels and the pass rule on this page are a proposal for assessor review.<br>
+  <details class="srcnote"><summary>Sources and codes</summary>
+  <p>The host rule card is made up. No real learner, customer, employer or institution is described. The performance levels and the pass rule on this page are a proposal for assessor review.<br>
   Schema code: AAI-E-MC3-S03-LAB02. Section 3.3 Privacy, Disclosure and Ethics.<br>
-  Mapped criteria: PC 5.1 to 5.5. Non-compensatory: Element 5. Language: English.</p>
+  Mapped criteria: PC 5.1 to 5.5. Non-compensatory: Element 5. Language: English.</p></details>
 </section>
 
 </main>
+<button type="button" class="why" id="why" hidden></button>
+<aside class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="sheet">
+    <div class="bookhead"><h2 id="bookTitle">My rulebook</h2><button type="button" class="btn light sm" id="bookClose">Close</button></div>
+    <div id="bookBody"></div>
+  </div>
+</aside>
 <nav class="nav" aria-label="Page navigation">
-  <button class="btn" id="back">Back</button>
+  <button type="button" class="btn glass" id="back">Back</button>
   <span class="pos" id="pos" aria-live="polite"></span>
-  <button class="btn primary" id="next">Next</button>
+  <button type="button" class="btn primary" id="next">Next</button>
 </nav>
 <script src="script.js"></script>
 </body>

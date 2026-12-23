@@ -73,7 +73,7 @@
     slides.forEach(function(s,j){s.classList.toggle('on',j===i)});
     back.disabled=i===0;next.textContent=i===total-1?'Start over':'Next';
     pos.textContent=(i+1)+' / '+total;fill.style.width=((i+1)/total*100)+'%';
-    onEnter(slides[i].id);window.scrollTo(0,0);
+    onEnter(slides[i].id);window.scrollTo(0,0);after();
     if(push!==false){try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
   }
   back.addEventListener('click',function(){show(i-1)});
@@ -224,6 +224,287 @@
   $('copyBtn').addEventListener('click',function(){var txt=evText(),msg=$('copyMsg');function done(){msg.textContent='Copied. Paste it into a document or message.'}
     function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){msg.textContent='Copy did not work. Use Print instead.'}document.body.removeChild(ta)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else{fb()}});
+
+  /* ================= interface layer: chips, lockers, rulebook, locking, sound. The checking logic above is unchanged. ================= */
+  var KEY='saa-lab-sound',actx=null,started=false,muted=false;
+  try{muted=localStorage.getItem(KEY)==='off'}catch(e){}
+  /* each note: [frequency, start, length, wave, end frequency] */
+  var SND={
+    tap:[[520,0,.05,'triangle']],
+    next:[[440,0,.07,'sine'],[660,.06,.09,'sine']],
+    back:[[520,0,.07,'sine'],[350,.06,.09,'sine']],
+    correct:[[660,0,.09,'triangle'],[990,.08,.14,'triangle']],
+    wrong:[[220,0,.14,'sawtooth',180],[165,.13,.2,'sawtooth',130]],
+    flip:[[300,0,.14,'sine',900]],
+    reveal:[[500,0,.1,'sine'],[750,.08,.1,'sine'],[1000,.16,.18,'sine']],
+    lock:[[180,0,.06,'square'],[120,.07,.09,'square']],
+    copy:[[900,0,.04,'square'],[1200,.06,.05,'square']],
+    stamp:[[140,0,.12,'square',60]],
+    win:[[523,0,.14,'triangle'],[659,.12,.14,'triangle'],[784,.24,.14,'triangle'],[1047,.36,.4,'triangle']]
+  };
+  function play(name,delay){
+    if(muted||!started)return;
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!actx)actx=new AC();
+    if(actx.state==='suspended')actx.resume();
+    var t0=actx.currentTime+(delay||0);
+    SND[name].forEach(function(v){
+      var o=actx.createOscillator(),g=actx.createGain(),s=t0+v[1];
+      o.type=v[3];o.frequency.setValueAtTime(v[0],s);
+      if(v[4])o.frequency.exponentialRampToValueAtTime(v[4],s+v[2]);
+      g.gain.setValueAtTime(v[3]==='square'||v[3]==='sawtooth'?.04:.1,s);
+      g.gain.exponentialRampToValueAtTime(.001,s+v[2]);
+      o.connect(g);g.connect(actx.destination);o.start(s);o.stop(s+v[2]+.02);
+    });
+  }
+  function paintSound(){
+    var b=$('soundBtn');
+    b.setAttribute('aria-pressed',muted?'false':'true');
+    b.setAttribute('aria-label',muted?'Sound effects off. Tap to turn on':'Sound effects on. Tap to mute');
+    b.querySelector('use').setAttribute('href',muted?'#i-mute':'#i-sound');
+  }
+  $('soundBtn').addEventListener('click',function(){muted=!muted;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}paintSound();play('tap')});
+  paintSound();
+
+  /* shuffle once per page load, so the strongest choice is not always in the same place */
+  var orders={},typing={};
+  function order(key,list){
+    if(!orders[key]){var a=list.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}orders[key]=a}
+    return orders[key];
+  }
+  function chip(text){var b=el('button','chip',text);b.type='button';return b}
+
+  /* radio cards or chips for a dropdown; the hidden dropdown still drives the logic */
+  function chipify(sel,cls){
+    var box=el('div','chips'+(cls?' '+cls:''));box.setAttribute('role','group');
+    var lab=document.querySelector('label[for="'+sel.id+'"]');box.setAttribute('aria-label',lab?lab.textContent:'Choices');
+    sel.classList.add('sr');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+    [].slice.call(sel.options).forEach(function(o){
+      if(!o.value)return;
+      var b=chip(o.value);b.setAttribute('aria-pressed',String(sel.value===o.value));
+      b.addEventListener('click',function(){
+        sel.value=o.value;sel.dispatchEvent(new Event('change'));
+        [].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+      });
+      box.appendChild(b);
+    });
+    sel.parentNode.insertBefore(box,sel.nextSibling);
+  }
+
+  /* tap chips for a text box; typing stays available */
+  function quick(input,key,list){
+    var old=$('q_'+input.id);if(old)old.remove();
+    var box=el('div','chips');box.id='q_'+input.id;box.setAttribute('role','group');box.setAttribute('aria-label','Choices');
+    function paint(){[].forEach.call(box.querySelectorAll('[data-v]'),function(x){x.setAttribute('aria-pressed',String(input.value===x.getAttribute('data-v')))})}
+    order(key,list).forEach(function(v){
+      var b=chip(v);b.setAttribute('data-v',v);
+      b.addEventListener('click',function(){input.value=v;input.dispatchEvent(new Event('input'));paint()});
+      box.appendChild(b);
+    });
+    var own=chip('Type my own');own.className='chip own';
+    var open=typing[input.id]||(!!input.value&&list.indexOf(input.value)<0);
+    input.hidden=!open;own.setAttribute('aria-expanded',String(!!open));
+    own.addEventListener('click',function(){typing[input.id]=input.hidden;input.hidden=!input.hidden;own.setAttribute('aria-expanded',String(!input.hidden));if(!input.hidden)input.focus()});
+    input.addEventListener('input',paint);
+    box.appendChild(own);input.parentNode.insertBefore(box,input);paint();
+  }
+
+  var VAGUE='private things';
+  var EXAMPLES={
+    iti:[['a caller\'s name and number on a repair slip','a home address written on a delivery note'],['a bill with bank details on it','a photo of a payment screen'],['a colleague\'s injury report','a doctor\'s note given to the supervisor'],['a service history of one customer','an order form with a buyer\'s details'],['the workshop\'s cost price sheet','notes from a staff meeting']],
+    he:[['a classmate\'s contact details from a group list','a respondent\'s name on a form'],['a fee payment screenshot','a friend\'s bank details for a shared cost'],['a classmate\'s doctor\'s certificate','a counselling appointment message'],['a survey response tied to one person','a list of who attended a session'],['a draft test paper seen by mistake','internal department meeting notes']]
+  };
+  var HARM=['Someone could contact or bother that person','Money could be taken or misused','It could embarrass or harm that person','People could stop trusting me or the place I work or study','Someone could get an unfair advantage','Something bad could happen'];
+  var HOW={
+    iti:[['I will write it in the job card note and say what I checked','I will tell my project guide before I submit','I will mention it if someone asks'],['I will write it in the job card note','I will tell my supervisor which tool I used and why','I will not say anything'],['I will add a line under the post saying AI helped draft it','I will say at the start of a presentation where AI helped','I will mention it if someone asks']],
+    he:[['I will fill in the AI use box and say what I checked','I will ask my project guide, then declare it on the form','I will mention it if someone asks'],['I will tell my supervisor and follow the employer rule','I will note the AI help in the work record','I will not say anything'],['I will add a short label where the group or page asks','I will say in the presentation which part AI drafted','I will mention it if someone asks']]
+  };
+  var PROMISE=[
+    ['read the rule for this task','check the tool is on the approved list','just try it and see'],
+    ['where AI helped and what I checked','the tool I used and what I gave it','something, if it seems important'],
+    ['ask a named person before I paste','stop and read the rule card again','guess and carry on']
+  ];
+  var ROLES={iti:['Workshop supervisor','Institute privacy or IT contact','Project guide','A friend'],he:['Project guide','College privacy or IT contact','Class coordinator','A friend']};
+  var WHERE=['Notice board','Institute or college office','Staff room contact list','Official website or portal'];
+  var ASKED=[
+    ['Does a screenshot or a voice note count?','Where does this item sit in your list?','What if only part of it is private?'],
+    ['What happens if someone types this?','Who could be harmed by that one?','Why is that kind on your list?']
+  ];
+  var ANSWERED=['Yes, it counts. I treat it as that kind and keep it out','I added who could be harmed and how','I am not sure, so I will ask my named person first','I will change that line in my list','I left it as it is'];
+  var REFLECT={
+    rf1:['Health information, because it can hide in notes','Confidential material, because it is not clearly marked','Customer records, because they mix several kinds','Personal identifiers, because screenshots carry them'],
+    rf2:['Whether a screenshot or photo counts','Who would be harmed by one item','Which rule line an item came from','Who I would tell after a mistake'],
+    rf3:['My next assignment','My next message or note at work','My next post or presentation','The next time I am unsure about a file']
+  };
+
+  /* one card at a time, picked from a rail */
+  function pager(host,names,done,icon,start){
+    var cards=[].slice.call(host.children),at=start,rail=el('div','rail');
+    rail.style.setProperty('--n',cards.length);rail.setAttribute('role','group');rail.setAttribute('aria-label','Choose a card');
+    function paint(){
+      cards.forEach(function(c,k){c.hidden=k!==at.n});
+      [].forEach.call(rail.children,function(b,k){
+        var d=done(k);b.className=d?'done':'';b.setAttribute('aria-current',String(k===at.n));
+        b.setAttribute('aria-label',names[k]+(d?', complete':', not complete'));
+        b.querySelector('use').setAttribute('href',d?'#i-lock':icon);
+      });
+    }
+    cards.forEach(function(c,k){
+      var b=el('button');b.type='button';
+      var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');
+      s.appendChild(document.createElementNS('http://www.w3.org/2000/svg','use'));b.appendChild(s);b.appendChild(el('span','',names[k]));
+      b.addEventListener('click',function(){at.n=k;paint();play('tap')});rail.appendChild(b);
+      var was=done(k);
+      c.addEventListener('click',function(){
+        var now=done(k);
+        if(now&&!was){
+          play('stamp',.05);
+          setTimeout(function(){
+            if(at.n!==k)return;
+            for(var j=1;j<cards.length;j++){var m=(k+j)%cards.length;if(!done(m)){at.n=m;paint();return}}
+          },600);
+        }
+        was=now;paint();
+      });
+      c.addEventListener('input',paint);
+    });
+    host.insertBefore(rail,null);host.parentNode.insertBefore(rail,host);paint();
+  }
+  var atList={n:0},atCom={n:0},thirdOpen=false;
+  function clearRail(host){var r=host.previousElementSibling;if(r&&r.classList.contains('rail'))r.remove()}
+  function listDone(k){var w=L(k);return n(w.ex)>=8&&n(w.cons)>=8&&!!w.src&&!bad(w.ex)&&!bad(w.cons)}
+  function comDone(k){var c=C(k);return !!c.allowed&&n(c.how)>=8&&!bad(c.how)}
+
+  function paintPromise(){
+    var p=$('promise');p.textContent='';
+    ['Before I use AI, I will ','. I will always declare ','. If I am not sure, I will '].forEach(function(t,k){p.appendChild(document.createTextNode(t));p.appendChild(el('u','',S.c[k]||'______'))});
+    p.appendChild(document.createTextNode('.'));
+  }
+  function paintStops(){$('stopCounter').textContent=stopCount()+' of at least 4 chosen'}
+  function paintThird(){
+    var c=$('chBox').children[2],used=S.ch[2].t||S.ch[2].a||S.ch[2].r;
+    if(!c)return;
+    c.hidden=!(thirdOpen||used);$('moreCh').hidden=!c.hidden;
+  }
+  $('moreCh').addEventListener('click',function(){thirdOpen=true;paintThird();play('tap')});
+
+  /* the rulebook drawer: rules only, safe to show a peer */
+  var opener=null;
+  function section(title,rows){
+    var body=$('bookBody');body.appendChild(el('h3','',title));
+    var ul=el('ul');rows.forEach(function(r){var li=el('li');if(r[0])li.appendChild(el('b','',r[0]));li.appendChild(document.createTextNode(r[1]));ul.appendChild(li)});body.appendChild(ul);
+  }
+  function openBook(){
+    $('bookBody').textContent='';
+    section('Never enter',CLASSES.map(function(name,k){var w=L(k);return [name,w.ex||w.cons?(w.ex||'______')+'. Risk: '+(w.cons||'______')+'. '+(w.src||''):'Not written yet']}).concat(S.xn?[['My unclear case',S.xn+'. '+S.xd]]:[]));
+    section('My promise',[['','Before I use AI, I will '+(S.c[0]||'______')+'. I will always declare '+(S.c[1]||'______')+'. If I am not sure, I will '+(S.c[2]||'______')+'.']].concat(SETTINGS.map(function(name,k){var c=C(k);return [name,(c.allowed||'______')+'. '+(c.how||'')]})));
+    section('I stop when',stopList().length?stopList().map(function(t){return ['',t]}):[['','Not chosen yet']]);
+    section('I tell',S.con.map(function(p,k){return ['Person '+(k+1),(p.r||'______')+'. '+(p.w||'')]}));
+    opener=document.activeElement;$('book').hidden=false;$('bookClose').focus();play('reveal');
+  }
+  function closeBook(){$('book').hidden=true;if(opener&&opener.focus)opener.focus()}
+  $('bookBtn').addEventListener('click',openBook);
+  $('peerView').addEventListener('click',openBook);
+  $('bookClose').addEventListener('click',closeBook);
+  $('book').addEventListener('click',function(e){if(e.target===this)closeBook()});
+  /* while the drawer is open the arrow keys must not turn the page behind it */
+  document.addEventListener('keydown',function(e){if($('book').hidden)return;e.stopImmediatePropagation();if(e.key==='Escape')closeBook();if(e.key==='Tab'){e.preventDefault();$('bookClose').focus()}},true);
+
+  /* dressing a page after the original code has drawn it */
+  var won=false;
+  function after(){
+    var id=slides[i].id,l=S.lane;
+    document.body.classList.toggle('intro',id==='s1');
+    if(id==='s7'){
+      var lb=$('listBox');clearRail(lb);
+      [].forEach.call(lb.children,function(c,k){
+        chipify(c.querySelector('select'));
+        quick($('ex'+k),l+'ex'+k,EXAMPLES[l][k].concat(VAGUE));
+        quick($('co'+k),'co'+k,HARM);
+      });
+      pager(lb,['Identifiers','Money','Health','Customers','Confidential'],listDone,'#i-file',atList);
+    }
+    if(id==='s8'){
+      var cb=$('comBox');clearRail(cb);
+      [].forEach.call(cb.children,function(c,k){chipify(c.querySelector('select'),'radios');quick($('hw'+k),l+'hw'+k,HOW[l][k])});
+      pager(cb,['Study','Work','Public'],comDone,'#i-pen',atCom);
+      ['c1','c2','c3'].forEach(function(f,k){quick($(f),f,PROMISE[k])});
+      paintPromise();
+    }
+    if(id==='s9'){
+      [0,1].forEach(function(k){quick($('cr'+k),l+'cr'+k,ROLES[l]);quick($('cw'+k),'cw'+k,WHERE)});
+      paintStops();
+    }
+    if(id==='s10'){
+      [].forEach.call($('chBox').children,function(c,k){
+        chipify(c.querySelector('select'));
+        quick($('ca'+k),'ca'+k,ASKED[0].concat(ASKED[1]));
+        quick($('cr2'+k),'cr2'+k,ANSWERED);
+      });
+      paintThird();
+    }
+    if(id==='s14')['rf1','rf2','rf3'].forEach(function(r){quick($(r),r,REFLECT[r])});
+    if(id==='sEvidence'&&!won&&evStatus().every(function(p){return p[1]})){won=true;play('win',.2)}
+    refresh();
+  }
+  /* a new lane starts from a blank sheet, so forget which boxes were opened for typing */
+  laneBtns.forEach(function(b){b.addEventListener('click',function(){if(!S.started){typing={};atList.n=atCom.n=0;thirdOpen=false}})});
+  $('c1').addEventListener('input',paintPromise);$('c2').addEventListener('input',paintPromise);$('c3').addEventListener('input',paintPromise);
+  $('stopBox').addEventListener('change',paintStops);
+
+  /* locking: Next stays greyed out, and the page's own message says why */
+  var flips=[].slice.call(document.querySelectorAll('.flip')),flipped=[];
+  function unseen(sl){return [].filter.call(sl.querySelectorAll('.tab'),function(t){return !t.classList.contains('seen')}).length}
+  var LOCKS={
+    s2:function(){var c=0;for(var k=0;k<flips.length;k++)if(flipped[k])c++;return c<flips.length?'Flip all the cards ('+c+' of '+flips.length+').':''},
+    s4:function(){var c=unseen($('s4'));return c?'Open all the tabs. '+c+' to go.':''},
+    s6:function(){
+      var b=$('s6').querySelectorAll('input[type=checkbox]'),c=[].filter.call(b,function(x){return x.checked}).length,t=unseen($('s6'));
+      if(c<b.length)return 'Tick all the checks ('+c+' of '+b.length+').';
+      return t?'Open all the recovery tabs. '+t+' to go.':''}
+  };
+  var lastMsg='',lastSlide='',msgBox=null;
+  function refresh(){
+    var sl=slides[i],g=sl.getAttribute('data-gate'),msg='';
+    msgBox=null;
+    [].forEach.call(sl.querySelectorAll('.tab[aria-selected="true"]'),function(t){t.classList.add('seen')});
+    if(g){msg=gates[g]();msgBox=$(gateEl[g])}
+    else if(LOCKS[sl.id]){msg=LOCKS[sl.id]();msgBox=$('lk-'+sl.id)}
+    if(msgBox&&msgBox.textContent!==msg)msgBox.textContent=msg;
+    var lock=!!msg&&i!==total-1;
+    next.disabled=lock;
+    pos.textContent=(i+1)+' / '+total+(lock?' · Finish the task to continue':'');
+    var why=$('why');why.hidden=!lock;if(lock&&why.textContent!==msg)why.textContent=msg;
+    /* a seal is stamped only once you have moved past that step */
+    ['list','commit','stop','defend'].forEach(function(name,k){
+      var li=$('track').children[k],at=6+k,cls=i===at?'cur':(i>at&&!gates[name]()?'done':'');
+      if(li.className!==cls)li.className=cls;
+      li.setAttribute('aria-current',i===at?'step':'false');
+    });
+    if(msg!==lastMsg&&sl.id===lastSlide){
+      if(!msg)play('correct',.15);
+      else if(/Remove numbers|do not need a phone|not a real value/.test(msg))play('wrong',.1);
+    }
+    lastMsg=msg;lastSlide=sl.id;
+  }
+  $('why').addEventListener('click',function(){if(msgBox)msgBox.scrollIntoView({block:'center'})});
+  $('startBtn').addEventListener('click',function(){show(1);play('next')});
+  flips.forEach(function(f,k){f.addEventListener('click',function(){f.setAttribute('aria-pressed',String(f.getAttribute('aria-pressed')!=='true'));flipped[k]=true;play('flip')})});
+  document.addEventListener('click',function(){started=true},true);
+  document.addEventListener('keydown',function(e){started=true;if(e.key==='ArrowRight'&&next.disabled&&!/input|select|textarea|button/i.test(e.target.tagName))play('lock')});
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('button,input[type=checkbox]'):null;if(!t)return;
+    if(t===next)play('next');
+    else if(t===back)play('back');
+    else if(t.id==='copyBtn')play('copy');
+    else if(t.id==='keyBtn')play('reveal');
+    else if(t.parentNode.id==='askBox')play('flip');
+    else if(t.type==='checkbox')play('stamp');
+    else if(t.classList.contains('chip')||t.classList.contains('tab')||t.parentNode.id==='laneBox')play('tap');
+  });
+  /* these run after the original handlers, so the lock always reflects the latest answer */
+  ['click','input','change','focusin'].forEach(function(name){document.addEventListener(name,function(){if(lastSlide)refresh()})});
+
   window.__L4={D:D,CLASSES:CLASSES,SETTINGS:SETTINGS,ALLOWED:ALLOWED,CHT:CHT,RS:RS};
   var h=parseInt((location.hash||'').replace('#',''),10);
   show(isNaN(h)||h>7?0:h-1,false);
